@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8b7cf6">
+<meta name="description" content="星崽星球：面向青少年的治愈系 AI 养成网页小游戏。孵化你的星之精灵，喂食、玩耍、学习、聊天，看它一路进化！">
+<title>星崽星球 · AI 养成小游戏</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div class="logo">✨ 星崽星球</div>
+    <div class="h-right">
+      <span class="pill" id="lvPill">Lv.1</span>
+      <span class="pill gold">🪙 <b id="coins">0</b></span>
+      <button class="pill btn-plain" id="sndBtn" title="音效开关">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首页 -->
+    <section id="panel-home" class="panel active">
+      <div id="scene">
+        <div id="decorLayer"></div>
+        <div id="fxLayer"></div>
+        <div id="petWrap"></div>
+        <div id="bubble"></div>
+      </div>
+      <div id="statsBox" class="card"></div>
+      <div id="actionsBox" class="card actions"></div>
+    </section>
+
+    <!-- 商店 -->
+    <section id="panel-shop" class="panel">
+      <div class="card">
+        <h2 class="panel-title">🛍️ 星币商店</h2>
+        <div id="shopBox"></div>
+      </div>
+      <div class="card">
+        <h2 class="panel-title">🎒 我的背包</h2>
+        <div id="bagBox"></div>
+      </div>
+    </section>
+
+    <!-- 游戏 -->
+    <section id="panel-games" class="panel">
+      <div class="card">
+        <h2 class="panel-title">🎮 小游戏乐园</h2>
+        <div class="game-grid">
+          <button class="game-card" id="gMem"><span class="g-emoji">🎴</span><span class="g-name">记忆翻牌</span><span class="g-desc">翻牌配对，锻炼记忆力</span></button>
+          <button class="game-card" id="gCatch"><span class="g-emoji">⭐</span><span class="g-name">接星星</span><span class="g-desc">30 秒手速挑战</span></button>
+          <button class="game-card" id="gMath"><span class="g-emoji">🧮</span><span class="g-name">口算冲刺</span><span class="g-desc">60 秒口算挑战</span></button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="panel-title">⏰ 专注自习室</h2>
+        <p class="hint">放下手机专注一段时间，完成即得星币与经验，顺便养成专注力。</p>
+        <button class="btn wide" id="gFocus">进入自习室</button>
+      </div>
+    </section>
+
+    <!-- 聊天 -->
+    <section id="panel-chat" class="panel">
+      <div class="card chat-card">
+        <h2 class="panel-title">💬 和星崽聊天 <span class="ai-tag">AI</span></h2>
+        <div id="chatBox" class="chat-box"></div>
+        <div class="chat-quick">
+          <button class="qbtn" data-q="story">📖 讲个睡前故事</button>
+          <button class="qbtn" data-q="cheer">💪 鼓励一下我</button>
+          <button class="qbtn" data-q="tip">📚 学习小方法</button>
+        </div>
+        <div class="chat-input">
+          <input id="chatIn" class="input" maxlength="200" placeholder="和星崽说点什么…" autocomplete="off">
+          <button id="chatSend" class="btn">发送</button>
+        </div>
+        <p class="hint tiny">AI 回复由 DeepSeek 生成，请友好交流、理性看待。</p>
+      </div>
+    </section>
+
+    <!-- 我的 -->
+    <section id="panel-me" class="panel">
+      <div class="card">
+        <div class="me-head">
+          <span class="me-avatar">🐾</span>
+          <div>
+            <div id="meName" class="me-name"></div>
+            <div id="meStage" class="me-stage"></div>
+          </div>
+        </div>
+        <div class="bar xp"><i id="meXpFill"></i></div>
+        <div id="meXpText" class="hint"></div>
+        <div id="meCounters" class="hint"></div>
+        <div class="row">
+          <button class="btn ghost" id="renameBtn">✏️ 改名字</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="panel-title">📅 签到与每日任务</h2>
+        <div id="signBox" class="sign-box"></div>
+        <div id="taskList"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="panel-title">🏆 成就图鉴</h2>
+        <div id="achGrid" class="ach-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="panel-title">⚙️ 设置</h2>
+        <div class="row wrap">
+          <button class="btn ghost" id="resetBtn">🗑️ 重置存档</button>
+          <a class="btn ghost" href="https://jianguo18.top" target="_blank" rel="noopener">🌏 人生模拟器</a>
+        </div>
+        <p class="hint tiny">星崽星球 · 面向青少年的治愈养成小游戏 · 数据仅保存在你的浏览器本地</p>
+      </div>
+    </section>
+  </main>
+
+  <nav id="tabbar">
+    <button data-tab="home" class="active"><span>🏠</span><i>首页</i></button>
+    <button data-tab="shop"><span>🛍️</span><i>商店</i></button>
+    <button data-tab="games"><span>🎮</span><i>游戏</i></button>
+    <button data-tab="chat"><span>💬</span><i>聊天</i></button>
+    <button data-tab="me"><span>🐾</span><i>我的</i></button>
+  </nav>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/pet.js"></script>
+<script src="js/quests.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/games.js"></script>
+<script src="js/focus.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
